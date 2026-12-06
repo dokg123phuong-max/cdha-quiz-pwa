@@ -175,7 +175,7 @@
         <div class="hero-top">
           <div>
             <h1 class="hero-title">Ôn Thi Trắc Nghiệm CĐHA</h1>
-            <p class="hero-sub">160 câu chuẩn bài giảng • Kèm giải thích, ảnh phim &amp; chạy 100% Offline</p>
+            <p class="hero-sub">${ALL_QS.length} câu chuẩn bài giảng • Kèm giải thích, ${ALL_QS.filter(q => q.img).length} ảnh phim &amp; chạy 100% Offline</p>
           </div>
         </div>
         <div class="stats-row">
@@ -191,7 +191,7 @@
           <span>Trộn câu &amp; trộn đáp án giống thi thật</span>
         </button>
         <button type="button" class="action-card" id="actAll">
-          <strong>Ôn toàn bộ 160 câu</strong>
+          <strong>Ôn toàn bộ ${ALL_QS.length} câu</strong>
           <span>Chấm ngay &amp; hiện giải thích chi tiết</span>
         </button>
         <button type="button" class="action-card warn-card" id="actWrong" ${wrongCount ? '' : 'disabled'}>
@@ -199,7 +199,7 @@
           <span>${wrongCount ? 'Luyện riêng các câu bạn vừa nhầm' : 'Chưa có câu sai nào'}</span>
         </button>
         <button type="button" class="action-card" id="actNotes">
-          <strong>32 câu lệch ảnh / bẫy đề (${noteCount})</strong>
+          <strong>${noteCount} câu lệch ảnh / bẫy đề</strong>
           <span>Xem nhanh các câu ảnh cũ khoanh nhầm</span>
         </button>
         ${starCount ? `
@@ -231,9 +231,9 @@
       const mcq = ALL_QS.filter(q => q.type !== 'recall');
       startSession({ mode: 'exam', title: 'Thi thử 40 câu (30 phút)', qs: shuffle(mcq).slice(0, 40), examMinutes: 30 });
     };
-    $('actAll').onclick = () => startSession({ mode: 'practice', title: 'Ôn toàn bộ 160 câu', qs: ALL_QS });
+    $('actAll').onclick = () => startSession({ mode: 'practice', title: `Ôn toàn bộ ${ALL_QS.length} câu`, qs: ALL_QS });
     $('actWrong').onclick = () => startSession({ mode: 'practice', title: `Ôn câu sai (${wrongCount})`, qs: ALL_QS.filter(q => state.wrong.has(q.id)) });
-    $('actNotes').onclick = () => startSession({ mode: 'practice', title: `32 câu lệch ảnh / bẫy đề`, qs: ALL_QS.filter(q => q.note) });
+    $('actNotes').onclick = () => startSession({ mode: 'practice', title: `${noteCount} câu lệch ảnh / bẫy đề`, qs: ALL_QS.filter(q => q.note) });
     if ($('actStar')) {
       $('actStar').onclick = () => startSession({ mode: 'practice', title: `Câu gắn sao (${starCount})`, qs: ALL_QS.filter(q => state.star.has(q.id)) });
     }

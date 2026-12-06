@@ -1,7 +1,7 @@
 ﻿{
-  "name": "Ôn Thi Trắc Nghiệm CĐHA (160 Câu)",
+  "name": "Ôn Thi Trắc Nghiệm CĐHA (173 Câu)",
   "short_name": "CĐHA Quiz",
-  "description": "Ứng dụng PWA luyện 160 câu trắc nghiệm Chẩn đoán hình ảnh chuẩn bài giảng, hỗ trợ thi thử bấm giờ, ôn câu sai và chạy 100% offline.",
+  "description": "Ứng dụng PWA luyện 173 câu trắc nghiệm Chẩn đoán hình ảnh chuẩn bài giảng, hỗ trợ thi thử bấm giờ, ôn câu sai và chạy 100% offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

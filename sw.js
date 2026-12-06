@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'cdha-quiz-pwa-v1';
+﻿const CACHE_NAME = 'cdha-quiz-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,14 @@ const ASSETS = [
   './assets/img/cd4_q15.jpg',
   './assets/img/cd4_q16.jpg',
   './assets/img/cd4_q17.jpg',
-  './assets/img/cd4_q18.jpg'
+  './assets/img/cd4_q18.jpg',
+  './assets/img/cd4_q23.jpg',
+  './assets/img/cd4_q24.jpg',
+  './assets/img/cd4_q25.jpg',
+  './assets/img/cd4_q26.jpg',
+  './assets/img/cd4_q27.jpg',
+  './assets/img/cd4_q28.jpg',
+  './assets/img/cd4_q29.jpg'
 ];
 
 self.addEventListener('install', (event) => {
