@@ -1,0 +1,26 @@
+﻿{
+  "name": "Ôn Thi Trắc Nghiệm CĐHA (160 Câu)",
+  "short_name": "CĐHA Quiz",
+  "description": "Ứng dụng PWA luyện 160 câu trắc nghiệm Chẩn đoán hình ảnh chuẩn bài giảng, hỗ trợ thi thử bấm giờ, ôn câu sai và chạy 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0f766e",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

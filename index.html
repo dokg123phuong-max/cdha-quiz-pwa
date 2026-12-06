@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Ôn Thi CĐHA — 160 Câu Trắc Nghiệm</title>
+  <meta name="description" content="Ứng dụng PWA luyện thi 160 câu trắc nghiệm Chẩn đoán hình ảnh offline, kèm giải thích chi tiết và 32 lưu ý lệch ảnh.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CĐHA Quiz">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="btnHome" class="brand" aria-label="Về trang chủ">
+        <span class="brand-badge" aria-hidden="true">CĐ</span>
+        <span class="brand-text">
+          <strong>CĐHA Quiz</strong>
+          <small id="topSubtitle">160 câu • 5 chuyên đề</small>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <span id="timerPill" class="timer-pill" hidden>30:00</span>
+        <button type="button" id="btnSearchOpen" class="icon-btn" aria-label="Tìm câu hỏi" title="Tìm câu hỏi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" id="btnSettings" class="icon-btn" aria-label="Cài đặt" title="Cài đặt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" id="topProgressWrap" hidden>
+      <div class="progress-fill" id="topProgressFill"></div>
+    </div>
+  </header>
+
+  <main id="appMain" class="container"></main>
+
+  <nav id="quizBottomBar" class="bottom-bar" hidden aria-label="Điều hướng câu hỏi">
+    <button type="button" id="btnPrev" class="nav-btn">← Trước</button>
+    <button type="button" id="btnGrid" class="nav-btn nav-btn-mid">
+      <span id="gridCounter">1 / 160</span>
+    </button>
+    <button type="button" id="btnNext" class="nav-btn nav-btn-primary">Tiếp →</button>
+  </nav>
+
+  <!-- Settings Dialog -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <h1 id="settingsTitle">Cài đặt &amp; Cài lên điện thoại</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <section class="setting-group">
+        <span class="setting-label">Giao diện (Sáng / Tối)</span>
+        <div class="segmented" role="group" aria-label="Chọn giao diện">
+          <button type="button" class="seg-btn" data-theme="system">Hệ thống</button>
+          <button type="button" class="seg-btn" data-theme="light">Sáng</button>
+          <button type="button" class="seg-btn" data-theme="dark">Tối (Đọc phim)</button>
+        </div>
+      </section>
+      <section class="setting-group">
+        <label class="switch-row">
+          <span>Trộn thứ tự câu hỏi khi ôn tập</span>
+          <input type="checkbox" id="chkShuffleQ">
+        </label>
+        <label class="switch-row">
+          <span>Trộn thứ tự đáp án A–D</span>
+          <input type="checkbox" id="chkShuffleOpt">
+        </label>
+        <label class="switch-row">
+          <span>Tự động hiện giải thích ngay khi chọn</span>
+          <input type="checkbox" id="chkAutoExplain" checked>
+        </label>
+      </section>
+      <section class="setting-group install-box">
+        <strong>Cài như app chạy Offline trên điện thoại:</strong>
+        <ul>
+          <li><strong>iPhone (Safari):</strong> Bấm nút <em>Chia sẻ</em> (ô vuông mũi tên lên) → chọn <strong>Thêm vào MH chính</strong>.</li>
+          <li><strong>Android (Chrome):</strong> Bấm dấu <em>⋮</em> góc trên phải → chọn <strong>Cài đặt ứng dụng / Thêm vào màn hình chính</strong>.</li>
+        </ul>
+      </section>
+      <section class="setting-group danger-zone">
+        <button type="button" id="btnResetProgress" class="btn-danger">Xóa toàn bộ tiến độ &amp; câu sai</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Question Grid Navigator Dialog -->
+  <dialog id="gridDialog" closedby="any" aria-labelledby="gridTitle">
+    <div class="dialog-head">
+      <h1 id="gridTitle">Danh sách câu hỏi</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="grid-legend">
+        <span><i class="dot dot-cur"></i>Đang xem</span>
+        <span><i class="dot dot-ok"></i>Đúng</span>
+        <span><i class="dot dot-err"></i>Sai</span>
+        <span><i class="dot dot-ans"></i>Đã chọn</span>
+      </div>
+      <div id="gridCells" class="q-grid"></div>
+      <div id="gridSubmitWrap" class="grid-submit-wrap" hidden>
+        <button type="button" id="btnSubmitExamFromGrid" class="btn-primary btn-full">Nộp bài thi ngay</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Search Dialog -->
+  <dialog id="searchDialog" closedby="any" aria-labelledby="searchTitle">
+    <div class="dialog-head">
+      <h1 id="searchTitle">Tra cứu nhanh câu hỏi</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <input type="search" id="searchInput" class="search-input" placeholder="Nhập từ khóa (VD: Klatskin, ASPECTS, Perthes, Felson...)" autofocus>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Image Lightbox Dialog -->
+  <dialog id="imgDialog" class="img-dialog" closedby="any" aria-label="Phóng to hình ảnh phim y khoa">
+    <div class="img-dialog-bar">
+      <span id="imgDialogCaption">Phim minh họa</span>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Đóng">✕</button></form>
+    </div>
+    <div class="img-dialog-wrap">
+      <img id="imgDialogEl" src="" alt="Hình ảnh chẩn đoán phóng to">
+    </div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
